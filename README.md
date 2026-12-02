@@ -1,5 +1,7 @@
 # Notificação Service
 
+[![CI](https://github.com/laissadias/notificacao-service/actions/workflows/ci.yml/badge.svg)](https://github.com/laissadias/notificacao-service/actions/workflows/ci.yml)
+
 Serviço que consome os eventos de doação publicados pelo [doacao-service](https://github.com/laissadias/doacao-service) no RabbitMQ, registra uma notificação para cada fato e as expõe por uma API.
 
 ## Como funciona
@@ -11,6 +13,7 @@ Serviço que consome os eventos de doação publicados pelo [doacao-service](htt
 
 ## Tecnologias
 
+- JUnit 5 e Mockito, com pipeline no GitHub Actions
 - Java 25 e Spring Boot 4
 - Spring AMQP (RabbitMQ)
 - Spring Data JPA e PostgreSQL
@@ -26,7 +29,5 @@ Este serviço sobe junto com os demais pelo Docker Compose do [doacao-service](h
 | GET | `/notificacoes` | Lista as notificações, da mais recente para a mais antiga |
 
 ## Próximos passos
-
-- Testes automatizados e pipeline de CI
 - Envio real de e-mail
 - Reprocessamento de mensagens com falha (dead-letter queue)
